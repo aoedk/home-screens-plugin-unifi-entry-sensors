@@ -1,0 +1,203 @@
+{
+  "id": "unifi-entry-sensors",
+  "name": "UniFi Doors & Windows",
+  "version": "1.1.0",
+  "description": "Shows whether doors and windows with UniFi Entry Sensors (or UP-Sense) are open, with a shared 'something is open' state for conditions. Reads UniFi Protect's official Integration API through a small relay on the Pi.",
+  "author": "unifi-entry-sensors",
+  "license": "MIT",
+  "minAppVersion": "1.16.0",
+  "moduleType": "unifi-entry-sensors",
+  "category": "Personal",
+  "icon": "Bell",
+  "defaultConfig": {
+    "title": "",
+    "showTitle": true,
+    "mountTypes": [
+      "door",
+      "window",
+      "garage"
+    ],
+    "includeUnmounted": false,
+    "onlyOpen": false,
+    "hiddenNames": "",
+    "showDuration": true,
+    "showBattery": true,
+    "compact": false
+  },
+  "defaultSize": {
+    "w": 520,
+    "h": 420
+  },
+  "defaultStyle": {
+    "padding": 18,
+    "backgroundColor": "rgba(0, 0, 0, 0.45)"
+  },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "title": {
+        "type": "string",
+        "title": "Title",
+        "description": "Empty = \"Doors & windows\"",
+        "ui:widget": "text",
+        "ui:placeholder": "Doors & windows",
+        "ui:group": "Content"
+      },
+      "showTitle": {
+        "type": "boolean",
+        "title": "Show title",
+        "ui:widget": "toggle",
+        "ui:group": "Content"
+      },
+      "onlyOpen": {
+        "type": "boolean",
+        "title": "Show only open (and offline)",
+        "description": "Hides the list when everything is closed. The status line is always shown.",
+        "ui:widget": "toggle",
+        "ui:group": "Content"
+      },
+      "mountTypes": {
+        "type": "array",
+        "title": "Sensor types",
+        "description": "The mount type you chose for each sensor in UniFi Protect",
+        "ui:widget": "multiselect",
+        "items": {
+          "type": "string"
+        },
+        "enum": [
+          "door",
+          "window",
+          "garage"
+        ],
+        "enumLabels": [
+          "Doors",
+          "Windows",
+          "Garage doors"
+        ],
+        "ui:group": "Sensors"
+      },
+      "includeUnmounted": {
+        "type": "boolean",
+        "title": "Include sensors without a mount type",
+        "description": "Only needed if an Entry Sensor has no door/window/garage mount type in Protect",
+        "ui:widget": "toggle",
+        "ui:group": "Sensors"
+      },
+      "hiddenNames": {
+        "type": "string",
+        "title": "Hide sensors",
+        "description": "Names exactly as in Protect, one per line or comma-separated",
+        "ui:widget": "textarea",
+        "ui:group": "Sensors"
+      },
+      "showDuration": {
+        "type": "boolean",
+        "title": "Show how long something has been open",
+        "ui:widget": "toggle",
+        "ui:group": "Appearance"
+      },
+      "showBattery": {
+        "type": "boolean",
+        "title": "Show low battery warning",
+        "ui:widget": "toggle",
+        "ui:group": "Appearance"
+      },
+      "compact": {
+        "type": "boolean",
+        "title": "Compact layout",
+        "ui:widget": "toggle",
+        "ui:group": "Appearance"
+      }
+    }
+  },
+  "settingsSchema": {
+    "type": "object",
+    "properties": {
+      "relayUrl": {
+        "type": "string",
+        "title": "Relay URL",
+        "description": "Address of unifi-relay on the hub. Default: http://127.0.0.1:8787",
+        "ui:widget": "text",
+        "ui:placeholder": "http://127.0.0.1:8787",
+        "default": "http://127.0.0.1:8787"
+      },
+      "pollSeconds": {
+        "type": "number",
+        "title": "Refresh every (seconds)",
+        "minimum": 2,
+        "maximum": 60,
+        "ui:widget": "slider",
+        "ui:step": 1,
+        "default": 5
+      }
+    }
+  },
+  "secrets": [
+    {
+      "key": "api_key",
+      "label": "UniFi Protect API key",
+      "description": "Create one in UniFi Protect under Settings → Control Plane → Integrations (API Key).",
+      "required": true,
+      "placeholder": "Paste the API key"
+    }
+  ],
+  "allowedDomains": [
+    "127.0.0.1",
+    "localhost"
+  ],
+  "permissions": [
+    "network",
+    "secrets",
+    "localNetwork"
+  ],
+  "translations": {
+    "en-US": "translations/en-US.json",
+    "da-DK": "translations/da-DK.json"
+  },
+  "providesState": [
+    {
+      "key": "any_open",
+      "label": "Something is open",
+      "sampleValues": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "key": "open_count",
+      "label": "Number open",
+      "sampleValues": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "key": "open_names",
+      "label": "Names of open sensors"
+    },
+    {
+      "key": "any_offline",
+      "label": "A sensor is offline/unknown",
+      "sampleValues": [
+        "true",
+        "false"
+      ]
+    },
+    {
+      "key": "status",
+      "label": "Overall status",
+      "sampleValues": [
+        "ok",
+        "open",
+        "problem"
+      ]
+    }
+  ],
+  "exports": {
+    "component": "default",
+    "stateProvider": "StateProvider"
+  },
+  "dataRequirements": [],
+  "prefetchUrl": null
+}

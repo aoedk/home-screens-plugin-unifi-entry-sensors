@@ -1,0 +1,27 @@
+[Unit]
+Description=UniFi Protect relay for Home Screens (door/window sensors)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/unifi-relay.env
+ExecStart=/usr/bin/env node /opt/unifi-relay/unifi-relay.mjs
+Restart=always
+RestartSec=5
+
+# Runs as a throwaway unprivileged user with a read-only system.
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+LockPersonality=yes
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target
