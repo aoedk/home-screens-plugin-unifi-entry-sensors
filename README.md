@@ -48,7 +48,7 @@ You should see a JSON list in which your Entry Sensors have `"isOpened": true/fa
 
 ## 3. Install the plugin
 
-In the Home Screens editor, open **Plugins → Browse → Install from file…** and choose `unifi-entry-sensors-<version>.tar.gz`. Download the latest `.tar.gz` from the [Releases page](https://github.com/aoedk/home-screens-plugin-unifi-entry-sensors/releases/latest).
+In the Home Screens editor, open **Plugins → Browse → Install from file…** and choose `plugin.tar.gz`. Download the latest `plugin.tar.gz` from the [Releases page](https://github.com/aoedk/home-screens-plugin-unifi-entry-sensors/releases/latest).
 
 1. Paste the API key into the plugin's **Secrets**.
 2. Drag the **UniFi Doors & Windows** module onto a screen.
@@ -121,7 +121,7 @@ mkdir -p pkg/unifi-entry-sensors/dist
 cp manifest.json pkg/unifi-entry-sensors/
 cp -r translations pkg/unifi-entry-sensors/
 cp dist/bundle.js pkg/unifi-entry-sensors/dist/
-tar -czf unifi-entry-sensors-1.1.0.tar.gz -C pkg unifi-entry-sensors
+tar -czf plugin.tar.gz -C pkg unifi-entry-sensors
 ```
 
 ## License

@@ -1,11 +1,11 @@
 {
   "id": "unifi-entry-sensors",
   "name": "UniFi Doors & Windows",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Shows whether doors and windows with UniFi Entry Sensors (or UP-Sense) are open, with a shared 'something is open' state for conditions. Reads UniFi Protect's official Integration API through a small relay on the Pi.",
   "author": "unifi-entry-sensors",
   "license": "MIT",
-  "minAppVersion": "1.16.0",
+  "minAppVersion": "1.15.0",
   "moduleType": "unifi-entry-sensors",
   "category": "Personal",
   "icon": "Bell",
